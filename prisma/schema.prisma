@@ -1,0 +1,23 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id     Int     @id @default(autoincrement())
+  email  String  @unique
+  // profile photo stored inline "for simplicity"
+  avatarBase64 String?
+  notes  Note[]
+}
+
+model Note {
+  id     Int    @id @default(autoincrement())
+  body   String
+  userId Int
+  user   User   @relation(fields: [userId], references: [id])
+}
